@@ -1,6 +1,11 @@
+import 'package:easylearn_contact_app/screens/auth/register.dart';
+import 'package:easylearn_contact_app/utils/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:google_fonts/google_fonts.dart';
 
-import 'home_screen.dart';
+import '../main_screens/home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -23,7 +28,8 @@ class _LoginScreenState extends State<LoginScreen> {
             SizedBox(height: 20,),
             Container(
               decoration: BoxDecoration(
-                  color: Color(0XFFA02C22),
+                  color: AppColors.primaryColor,
+                  // color: Color(0XFFA02C22),
 // #7CE67A <- HTML COlor
 // 0XFF 7CE67A <- Flutter Color Code
                   borderRadius: BorderRadius.circular(10)
@@ -47,15 +53,23 @@ class _LoginScreenState extends State<LoginScreen> {
                       Text(
                         "Login",
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 32),
+                        // style: TextStyle(fontSize: 32),
+                        style: GoogleFonts.poppins(
+                          fontSize: 24, fontWeight: FontWeight.w700, color: AppColors.blackColor
+                        ),
                       ),
                       Text(
                         "Email Address",
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.black,
+                        style: GoogleFonts.poppins(
+                          color: AppColors.blackColor,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600
                         ),
+                        // style: TextStyle(
+                        //   fontSize: 13,
+                        //   fontWeight: FontWeight.w500,
+                        //   color: Colors.black,
+                        // ),
                       ),
 
                       TextFormField(
@@ -75,10 +89,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       Text(
                         "Password",
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.black,
+                        style: GoogleFonts.poppins(
+                            color: AppColors.blackColor,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600
                         ),
                       ),
                       TextFormField(
@@ -114,7 +128,33 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                       ),
-                      SizedBox(height: 10),
+                      // SizedBox(height: 10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          TextButton(
+                            onPressed: () {},
+                            child: Text(
+                              "Forgot Password",
+                              style: TextStyle(color: AppColors.primaryColor,
+                              ),
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              // Navigator.push(context,
+                              //     MaterialPageRoute(builder:(context)
+                              //     => LoginScreen(), ));
+                              Get.to(Register());
+                            },
+                            child: Text(
+                              "Register",
+                              style: TextStyle(color: AppColors.primaryColor,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                       MaterialButton(
                         color: Color(0XFFA02C22),
                         onPressed: () {
@@ -124,15 +164,12 @@ class _LoginScreenState extends State<LoginScreen> {
                           print("Password Address ${passwordController.text}");
                         },
                         child: Text(
-                          "Sign in",
+                          "Login",
                           style: TextStyle(color: Colors.white),
                         ),
                       ),
                       SizedBox(height: 10),
-                      TextButton(
-                        onPressed: () {},
-                        child: Text("Forgot password, recover it."),
-                      ),
+
                     ],
                   ),
                 ),

@@ -1,6 +1,6 @@
 import 'dart:async';
-
-import 'package:easylearn_contact_app/register.dart';
+import 'package:easylearn_contact_app/screens/auth/login_screen.dart';
+import 'package:easylearn_contact_app/screens/auth/register.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -39,9 +39,10 @@ class _SplashScreenState extends State<SplashScreen>
 
     Timer(Duration (seconds:  4) , (){
       print("Route On Register");
-      Get.offAll(()=> Register());
+      Get.offAll(()=> LoginScreen());
     } );
   }
+
 
   @override
   void dispose() {

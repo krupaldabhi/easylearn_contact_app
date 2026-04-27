@@ -1,8 +1,9 @@
+import 'package:easylearn_contact_app/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 
-import 'home_screen.dart';
+import '../main_screens/home_screen.dart';
 import 'login_screen.dart';
 
 class Register extends StatefulWidget {
@@ -27,7 +28,7 @@ class _RegisterState extends State<Register> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.blueAccent,
+        backgroundColor: AppColors.primaryColor,
         title: Text(
           "Register",
           style: TextStyle(fontSize: 18, color: Colors.white),
@@ -57,7 +58,8 @@ class _RegisterState extends State<Register> {
                         controller: userNameController,
                         keyboardType: TextInputType.text,
                         decoration: InputDecoration(
-                          icon: Icon(Icons.person , color: Colors.blue,),
+                          icon: Icon(Icons.person , color: AppColors.primaryColor,
+),
                           hintText: "User Name",
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -176,7 +178,8 @@ class _RegisterState extends State<Register> {
                             onPressed: () {},
                             child: Text(
                               "Forgot Password",
-                              style: TextStyle(color: Colors.blue),
+                              style: TextStyle(color: AppColors.primaryColor,
+),
                             ),
                           ),
                           TextButton(
@@ -187,7 +190,8 @@ class _RegisterState extends State<Register> {
                             },
                             child: Text(
                               "Login",
-                              style: TextStyle(color: Colors.blue),
+                              style: TextStyle(color: AppColors.primaryColor,
+),
                             ),
                           ),
                         ],
@@ -262,7 +266,6 @@ class _RegisterState extends State<Register> {
                               colorText: Colors.white,
                             );
                           }
-
                           // TODO Password And Confrim password must Mached
                         },
                         child: Container(
@@ -270,7 +273,8 @@ class _RegisterState extends State<Register> {
                           width: double.infinity,
 
                           decoration: BoxDecoration(
-                            color: Colors.blue,
+                            color: AppColors.primaryColor,
+
                             borderRadius: BorderRadius.circular(15),
                           ),
                           child: Center(
